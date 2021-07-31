@@ -9,11 +9,9 @@ togglefakefullscreen(const Arg *arg)
 		c->fakefullscreen = 2;
 		setfullscreen(c, 0);
 	} else if (c->fakefullscreen == 1) {
-		setfullscreen(c, 0);
 		c->fakefullscreen = 0;
 	} else {
 		c->fakefullscreen = 1;
-		setfullscreen(c, 1);
 	}
 }
 
