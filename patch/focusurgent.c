@@ -10,6 +10,7 @@ focusurgent(const Arg *arg)
 			if (((1 << i) & TAGMASK) != selmon->tagset[selmon->seltags])
 				view(&((Arg) { .ui = 1 << i }));
 			focus(c);
+			arrange(c->mon);
 		}
 	}
 }
