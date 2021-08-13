@@ -2,13 +2,10 @@ void
 focusurgent(const Arg *arg)
 {
 	Monitor *m;
-	Client *c;
+	Client *c = NULL;
 	int i;
-	for (m = mons; m; m = m->next) {
+	for (m = mons; m && !c; m = m->next)
 		for (c = m->clients; c && !c->isurgent; c = c->next);
-		if (c)
-			break;
-	}
 
 	if (c) {
 		for (i = 0; i < NUMTAGS && !((1 << i) & c->tags); i++);
