@@ -17,6 +17,7 @@ focusurgent(const Arg *arg)
 				view(&((Arg) { .ui = 1 << i }));
 			focus(c);
 			arrange(m);
+			warp(c);
 		}
 	}
 }
