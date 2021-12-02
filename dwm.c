@@ -527,6 +527,7 @@ struct Monitor {
 	#if FOCUSMASTER_RETURN_PATCH
 	Client *tagmarked[32];
 	#endif // FOCUSMASTER_RETURN_PATCH
+	Client *prevzoom;
 	Monitor *next;
 	Bar *bar;
 	const Layout *lt[2];
@@ -1726,7 +1727,8 @@ createmon(void)
 	m->gappov = gappov;
 	#endif // VANITYGAPS_PATCH
 	for (mi = 0, mon = mons; mon; mon = mon->next, mi++); // monitor index
-	m->num = mi;
+	m->index = mi;
+	m->prevzoom = NULL;
 	#if MONITOR_RULES_PATCH
 	for (j = 0; j < LENGTH(monrules); j++) {
 		mr = &monrules[j];
@@ -5436,7 +5438,7 @@ zoom(const Arg *arg)
 		#if PERTAG_PATCH
 		p = c->mon->pertag->prevzooms[c->mon->pertag->curtag];
 		#else
-		p = prevzoom;
+		p = c->mon->prevzoom;
 		#endif // PERTAG_PATCH
 		at = findbefore(p);
 		if (at)
@@ -5445,7 +5447,7 @@ zoom(const Arg *arg)
 			#if PERTAG_PATCH
 			c->mon->pertag->prevzooms[c->mon->pertag->curtag] = NULL;
 			#else
-			prevzoom = NULL;
+			c->mon->prevzoom = NULL;
 			#endif // PERTAG_PATCH
 			#if SWAPFOCUS_PATCH && PERTAG_PATCH
 			if (!c || !(c = c->mon->pertag->prevclient[c->mon->pertag->curtag] = nexttiled(c->next)))
@@ -5477,7 +5479,7 @@ zoom(const Arg *arg)
 		#if PERTAG_PATCH
 		c->mon->pertag->prevzooms[c->mon->pertag->curtag] = cold;
 		#else
-		prevzoom = cold;
+		c->mon->prevzoom = cold;
 		#endif // PERTAG_PATCH
 		if (cold && at != cold) {
 			detach(cold);
