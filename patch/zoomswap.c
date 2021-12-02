@@ -1,9 +1,9 @@
 Client *
 findbefore(Client *c) {
 	Client *p;
-	if (!c || c == c->mon->clients)
+	if (!c || c == selmon->clients)
 		return NULL;
-	for (p = c->mon->clients; p && p->next != c; p = p->next);
+	for (p = selmon->clients; p && p->next != c; p = p->next);
 	return p;
 }
 
