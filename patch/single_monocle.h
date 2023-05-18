@@ -1,0 +1,1 @@
+Client * snexttiled(Client *c);

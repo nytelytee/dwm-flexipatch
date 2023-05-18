@@ -1605,3 +1605,12 @@
  * This can be optionally disabled in favour of other layouts.
  */
 #define MONOCLE_LAYOUT 1
+
+//
+// CUSTOM
+//
+
+/* Single monocle.
+ * Hides other tiled clients in monocle mode (so you can view the wallpaper on transparent clients)
+ */
+#define SINGLE_MONOCLE_PATCH 0

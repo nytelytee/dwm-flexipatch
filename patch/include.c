@@ -427,4 +427,7 @@
 #if TILE_LAYOUT
 #include "layout_tile.c"
 #endif
+#if SINGLE_MONOCLE_PATCH
+#include "single_monocle.c"
+#endif
 

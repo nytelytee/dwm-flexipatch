@@ -1727,7 +1727,7 @@ createmon(void)
 	m->gappov = gappov;
 	#endif // VANITYGAPS_PATCH
 	for (mi = 0, mon = mons; mon; mon = mon->next, mi++); // monitor index
-	m->index = mi;
+	m->num = mi;
 	m->prevzoom = NULL;
 	#if MONITOR_RULES_PATCH
 	for (j = 0; j < LENGTH(monrules); j++) {
@@ -3384,18 +3384,24 @@ restack(Monitor *m)
 	}
 	#endif // ALWAYSONTOP_PATCH
 
+	int mask = CWSibling|CWStackMode;
+	#if SINGLE_MONOCLE_PATCH
+	if (m->lt[m->sellt]->arrange == &monocle) mask |= CWY;
+	#endif // SINGLE_MONOCLE_PATCH
 	if (m->lt[m->sellt]->arrange) {
 		wc.stack_mode = Below;
 		if (m->bar) {
 			wc.sibling = m->bar->win;
 		} else {
 			for (f = m->stack; f && (f->isfloating || !ISVISIBLE(f)); f = f->snext); // find first tiled stack client
-			if (f)
-				wc.sibling = f->win;
+			if (f) wc.sibling = f->win;
 		}
 		for (c = m->stack; c; c = c->snext)
 			if (!c->isfloating && ISVISIBLE(c) && c != f) {
-				XConfigureWindow(dpy, c->win, CWSibling|CWStackMode, &wc);
+				#if SINGLE_MONOCLE_PATCH
+				wc.y = c == snexttiled(m->stack) ? m->bar->bh * m->showbar : -99999;
+				#endif // SINGLE_MONOCLE_PATCH
+				XConfigureWindow(dpy, c->win, mask, &wc);
 				wc.sibling = c->win;
 			}
 	}
@@ -4734,8 +4740,8 @@ unmanage(Client *c, int destroyed)
 		}
 	}
 	#else
-	if (c == prevzoom)
-		prevzoom = NULL;
+	if (c == c->mon->prevzoom)
+		c->mon->prevzoom = NULL;
 	#endif // PERTAG_PATCH
 	#endif // ZOOMSWAP_PATCH
 	m = c->mon;

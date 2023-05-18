@@ -420,4 +420,6 @@
 #if TILE_LAYOUT
 #include "layout_tile.h"
 #endif
-
+#if SINGLE_MONOCLE_PATCH
+#include "single_monocle.h"
+#endif
