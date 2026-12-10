@@ -423,7 +423,7 @@ drw_text(Drw *drw, int x, int y, unsigned int w, unsigned int h, unsigned int lp
 #if BAR_PANGO_PATCH
 	char buf[1024];
 	int i, ty, th;
-	unsigned int ew, eh;
+	unsigned int ew = 0, eh = 0;
 	XftDraw *d = NULL;
 	size_t len;
 	int render = x || y || w || h;
@@ -489,7 +489,7 @@ drw_text(Drw *drw, int x, int y, unsigned int w, unsigned int h, unsigned int lp
 	return x + (render ? w : 0);
 #else
 	int ty, ellipsis_x = 0;
-	unsigned int tmpw, ew, ellipsis_w = 0, ellipsis_len, hash, h0, h1;
+	unsigned int tmpw, ew = 0, ellipsis_w = 0, ellipsis_len, hash, h0, h1;
 	XftDraw *d = NULL;
 	Fnt *usedfont, *curfont, *nextfont;
 	int utf8strlen, utf8charlen, utf8err, render = x || y || w || h;
