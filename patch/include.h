@@ -423,3 +423,6 @@
 #if SINGLE_MONOCLE_PATCH
 #include "single_monocle.h"
 #endif
+#if KEY_UP_PATCH
+#include "key_up.h"
+#endif

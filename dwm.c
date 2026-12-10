@@ -2479,6 +2479,17 @@ grabkeys(void)
 							 keys[i].mod | modifiers[j],
 							 root, True,
 							 GrabModeAsync, GrabModeAsync);
+		#if KEY_UP_PATCH
+		for (k = start; k <= end; k++)
+			for (i = 0; i < LENGTH(keys_up); i++)
+				/* skip modifier codes, we do that ourselves */
+				if (keys_up[i].keysym == syms[(k - start) * skip])
+					for (j = 0; j < LENGTH(modifiers); j++)
+						XGrabKey(dpy, k,
+						         keys_up[i].mod | modifiers[j],
+						         root, True,
+						         GrabModeAsync, GrabModeAsync);
+		#endif // KEY_UP_PATCH
 		#if ON_EMPTY_KEYS_PATCH
 		if (!selmon->sel)
 			for (k = start; k <= end; k++)
@@ -3492,6 +3503,19 @@ run(void)
 		XNextEvent(dpy, &ev);
 		if (handler[ev.type])
 			handler[ev.type](&ev); /* call handler */
+		#if KEY_UP_PATCH
+		// HACK: It's easier to just define this here separately, because flexipatch decided
+		// coupling patches with each other is easier than making a shared function
+		// that selectively calls patch-specific event handlers.
+		// It's fine to couple things if actual compatibility between them needs to be
+		// preserved somehow, but making holdbar's keyrelease just do combo_patch's keyrelease
+		// action at the end, rather than just making a shared function that calls both
+		// of the patches' actions is useless coupling which prevents me from just dropping in
+		// my patch as an event handler without modifying one or both of combo patch or holdbar actions.
+		// You can even reques the patch specific functions be inlined if you don't think that that will
+		// happen automatically, why would you do it like this.
+		if (ev.type == KeyRelease) key_up_keyrelease(&ev);
+		#endif // KEY_UP_PATCH
 	}
 }
 #else
@@ -3514,6 +3538,10 @@ run(void)
 
 		if (handler[ev.type])
 			handler[ev.type](&ev); /* call handler */
+		#if KEY_UP_PATCH
+		// HACK: See above comment
+		if (ev.type == KeyRelease) key_up_keyrelease(&ev);
+		#endif // KEY_UP_PATCH
 	}
 }
 #endif // IPC_PATCH | RESTARTSIG_PATCH

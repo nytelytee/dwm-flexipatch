@@ -1611,6 +1611,11 @@
 //
 
 /* Single monocle.
- * Hides other tiled clients in monocle mode (so you can view the wallpaper on transparent clients)
+ * Hides other tiled clients in monocle mode (so you can view the wallpaper on transparent clients).
  */
 #define SINGLE_MONOCLE_PATCH 0
+
+/* Key up patch.
+ * Adds a keys_up array that uses key release events instead of key press events.
+ */
+#define KEY_UP_PATCH 0

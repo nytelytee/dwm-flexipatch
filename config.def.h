@@ -1478,6 +1478,10 @@ static const Key keys[] = {
 	TAGKEYS(                        XK_9,                                  8)
 };
 
+#if KEY_UP_PATCH
+static const Key keys_up[] = {0};
+#endif // KEY_UP_PATCH
+
 #if KEYMODES_PATCH
 static const Key cmdkeys[] = {
 	/* modifier                    keys                     function         argument */
