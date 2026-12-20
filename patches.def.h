@@ -1624,3 +1624,8 @@
  * Adds two functions that ungrab and regrab the keyboard.
  */
 #define UNGRAB_REGRAB_KEYBOARD_PATCH 0
+
+/* No border monocle only patch
+ * Depends on the NOBORDER_PATCH; makes it work only in monocle mode.
+ */
+#define NOBORDER_MONOCLE_ONLY_PATCH 0
