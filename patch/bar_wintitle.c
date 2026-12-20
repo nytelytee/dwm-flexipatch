@@ -41,7 +41,7 @@ draw_wintitle(Bar *bar, BarArg *a)
 	#endif // BAR_IGNORE_XFT_ERRORS_WHEN_DRAWING_TEXT_PATCH
 
 	if (w <= TEXTW("A") - lrpad + tpad) // reduce text padding if wintitle is too small
-		tpad = (w - TEXTW("A") + lrpad < 0 ? 0 : (w - TEXTW("A") + lrpad) / 2);
+		tpad = (w + lrpad < TEXTW("A") ? 0 : (w - TEXTW("A") + lrpad) / 2);
 	#if BAR_WINICON_PATCH && BAR_CENTEREDWINDOWNAME_PATCH
 	else if (TEXTW(c->name) + ipad < w)
 		cpad = (w - TEXTW(c->name) - ipad) / 2;
