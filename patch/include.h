@@ -426,3 +426,6 @@
 #if KEY_UP_PATCH
 #include "key_up.h"
 #endif
+#if UNGRAB_REGRAB_KEYBOARD_PATCH
+#include "ungrab_regrab_keyboard.h"
+#endif

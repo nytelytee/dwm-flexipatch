@@ -1619,3 +1619,8 @@
  * Adds a keys_up array that uses key release events instead of key press events.
  */
 #define KEY_UP_PATCH 0
+
+/* Ungrab regrab keyboard patch
+ * Adds two functions that ungrab and regrab the keyboard.
+ */
+#define UNGRAB_REGRAB_KEYBOARD_PATCH 0

@@ -46,6 +46,8 @@ case $# in
 	xrdb) ;&
 	zoom) ;&
 	killclient) ;&
+	ungrabkeyboard) ;&
+	regrabkeyboard) ;&
 	quit)
 		signal $1
 		;;

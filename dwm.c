@@ -2458,6 +2458,9 @@ grabdefkeys(void)
 grabkeys(void)
 #endif // KEYMODES_PATCH
 {
+	#if UNGRAB_REGRAB_KEYBOARD_PATCH
+	if (keyboard_ungrabbed) return;
+	#endif // UNGRAB_REGRAB_KEYBOARD_PATCH
 	updatenumlockmask();
 	{
 		unsigned int i, j, k;

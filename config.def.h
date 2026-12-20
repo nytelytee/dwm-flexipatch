@@ -1772,6 +1772,10 @@ static const Signal signals[] = {
 	{ "quit",                    quit },
 	{ "setlayout",               setlayout },
 	{ "setlayoutex",             setlayoutex },
+	#if UNGRAB_REGRAB_KEYBOARD_PATCH
+	{ "ungrabkeyboard",          ungrabkeyboard },
+	{ "regrabkeyboard",          regrabkeyboard },
+	#endif // UNGRAB_REGRAB_KEYBOARD_PATCH
 };
 #elif FSIGNAL_PATCH
 /* signal definitions */

@@ -433,4 +433,7 @@
 #if KEY_UP_PATCH
 #include "key_up.c"
 #endif
+#if UNGRAB_REGRAB_KEYBOARD_PATCH
+#include "ungrab_regrab_keyboard.c"
+#endif
 
