@@ -489,7 +489,7 @@ drw_text(Drw *drw, int x, int y, unsigned int w, unsigned int h, unsigned int lp
 	return x + (render ? w : 0);
 #else
 	int ty, ellipsis_x = 0;
-	unsigned int tmpw, ew = 0, ellipsis_w = 0, ellipsis_len, hash, h0, h1;
+	unsigned int tmpw = 0, ew = 0, ellipsis_w = 0, ellipsis_len, hash, h0, h1;
 	XftDraw *d = NULL;
 	Fnt *usedfont, *curfont, *nextfont;
 	int utf8strlen, utf8charlen, utf8err, render = x || y || w || h;
