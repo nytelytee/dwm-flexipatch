@@ -3418,9 +3418,7 @@ restack(Monitor *m)
 	#if TAB_PATCH
 	drawtab(m);
 	#endif // TAB_PATCH
-	if (!m->sel)
-		return;
-	if (m->sel->isfloating || !m->lt[m->sellt]->arrange)
+	if (m->sel && (m->sel->isfloating || !m->lt[m->sellt]->arrange))
 		XRaiseWindow(dpy, m->sel->win);
 
 	#if ALWAYSONTOP_PATCH
@@ -3461,7 +3459,7 @@ restack(Monitor *m)
 	#if FLEXTILE_DELUXE_LAYOUT
 	for (n = 0, c = nexttiled(m->clients); c; c = nexttiled(c->next), n++);
 	#endif // FLEXTILE_DELUXE_LAYOUT
-	if (m == selmon && (m->tagset[m->seltags] & m->sel->tags) && (
+	if (m == selmon && m->sel && (m->tagset[m->seltags] & m->sel->tags) && (
 		#if MONOCLE_LAYOUT && FLEXTILE_DELUXE_LAYOUT
 		(m->lt[m->sellt]->arrange != &monocle
 		&& !(m->ltaxis[MASTER] == MONOCLE && (abs(m->ltaxis[LAYOUT] == NO_SPLIT || !m->nmaster || n <= m->nmaster))))
