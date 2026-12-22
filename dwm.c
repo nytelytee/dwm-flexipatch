@@ -3447,7 +3447,7 @@ restack(Monitor *m)
 		for (c = m->stack; c; c = c->snext)
 			if (!c->isfloating && ISVISIBLE(c) && c != f) {
 				#if SINGLE_MONOCLE_PATCH
-				wc.y = c == snexttiled(m->stack) ? m->bar->bh * m->showbar : -99999;
+				wc.y = c == snexttiled(m->stack) ? c->y : -99999;
 				#endif // SINGLE_MONOCLE_PATCH
 				XConfigureWindow(dpy, c->win, mask, &wc);
 				wc.sibling = c->win;
